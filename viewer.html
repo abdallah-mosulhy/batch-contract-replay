@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="See which saved structured model outputs would break under a new JSON Schema. Select a short review list that covers every observed regression rule.">
+<title>Batch Contract Replay · Schema change report</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap head">
+<strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M2 5h17M2 13h10M2 21h10M19 15l10 10m-10 0 10-10M22 4l3 3 5-5"/></svg>Batch Contract Replay</strong>
+<span id="mode">Offline report</span><a href="https://github.com/abdallah-mosulhy/batch-contract-replay" rel="noreferrer">GitHub ↗</a>
+</div></header>
+<main class="wrap">
+<section class="headline">
+<p class="eyebrow" id="scope"></p>
+<h1 id="heading"></h1>
+<p id="intro"></p>
+</section>
+<section id="totals" aria-label="Filter by validation outcome"></section>
+<section class="grid">
+<div class="panel review">
+<div class="between"><h2>Review list</h2><button id="reset">Reset picks</button></div>
+<p>Pick physical lines to cover the new failures. Toggle a line to see what it adds.</p>
+<div id="picks"></div>
+<div class="between bar"><strong id="coverage" aria-live="polite"></strong><span id="picked"></span></div>
+<progress id="meter" max="1"></progress>
+<div class="between"><button id="download" class="primary">Save line list ↓</button><button id="fill">Cover missing rules</button></div>
+</div>
+<div class="panel rules">
+<div class="between"><h2>Regressed rules</h2><button id="clear">Clear filter</button></div>
+<p id="ruletext">Choose a rule to find alternative lines that reproduce it.</p>
+<div id="rulelist"></div>
+</div>
+</section>
+<section class="panel rows">
+<div class="between"><h2>Source lines</h2><div class="fields">
+<label>Outcome <select id="status"></select></label>
+<label>Line <input id="line" type="search" inputmode="numeric" placeholder="Any" autocomplete="off"></label>
+</div></div>
+<div class="between"><p id="summary" role="status"></p><button id="all">Show all rows</button></div>
+<div class="scroll">
+<table>
+<thead><tr><th>Pick</th><th>Line</th><th>Outcome</th><th>Before</th><th>After</th></tr></thead>
+<tbody id="body"></tbody></table></div>
+<div id="pages" class="between"><button id="back">Previous</button><span id="page"></span><button id="next">Next</button></div>
+</section>
+<details class="panel"><summary>How this replay works</summary>
+<p>This report uses recorded text from completed Batch responses. It makes no model calls. Before and after refer to two local JSON Schemas tested on exactly the same values.</p>
+<p>Previously valid values that now fail are regressions. A rule is a failing validation keyword at a schema evaluation path. Validation errors under a shared parent keyword may be grouped together. An excluded row never enters the comparison. The line number counts physical lines in the output file, including blank lines.</p>
+<p>The suggested list repeatedly chooses the line covering the most remaining rules. Ties use the earliest line. This can be longer than the shortest possible list. The downloaded JSON contains only selected line numbers, numeric rule IDs and coverage totals. Selection is held in memory.</p>
+<p>To generate your own report with the <a href="https://github.com/abdallah-mosulhy/batch-contract-replay#quick-start">Python CLI</a>, run the following in a shell that redirects UTF-8 output.</p>
+<pre>batch-contract-replay results.jsonl before.json after.json --html &gt; review.html</pre>
+</details>
+<noscript>Use the text CLI or enable JavaScript to explore this report.</noscript>
+</main>
+<script type="application/json" id="report">__BATCH_REPORT__</script>
+<script>/*LOGIC*/</script>
+</body>
+</html>

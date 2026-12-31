@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batch-contract-replay"
+version = "1.0.0"
+description = "Replay saved Batch responses against two JSON Schemas and pick lines covering observed regressions."
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+authors = [{name = "Abdallah Mosulhy"}]
+dependencies = ["jsonschema>=4.22,<5", "referencing>=0.35,<1"]
+keywords = ["batch", "jsonschema", "regression", "structured-outputs", "evaluation"]
+
+[project.urls]
+Repository = "https://github.com/abdallah-mosulhy/batch-contract-replay"
+Example = "https://abdallah-mosulhy.github.io/batch-contract-replay/"
+Issues = "https://github.com/abdallah-mosulhy/batch-contract-replay/issues"
+
+[project.scripts]
+batch-contract-replay = "replay_cli:main"
+
+[tool.setuptools]
+py-modules = ["batch_decode", "batch_replay", "batch_view", "replay_cli"]
+
+[tool.ruff]
+line-length = 96
+exclude = ["batch_view.py", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
