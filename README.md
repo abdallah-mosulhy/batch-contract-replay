@@ -1,8 +1,10 @@
-# Batch Contract Replay
+# Batch Contract Replay · JSON Schema checks for OpenAI Batch outputs
 
 **Will a new JSON Schema reject outputs you already have?** Replay a saved OpenAI Batch results file locally. See what breaks, keep refusals and truncations out of the denominator, and get a short list of source lines that cover every observed regression rule.
 
-[Try the interactive report](https://abdallah-mosulhy.github.io/batch-contract-replay/) · [Download the example kit](https://github.com/abdallah-mosulhy/batch-contract-replay/releases/download/v1.0.0/batch-replay-example.zip) · [Python wheel](https://github.com/abdallah-mosulhy/batch-contract-replay/releases/download/v1.0.0/batch_contract_replay-1.0.0-py3-none-any.whl) · [العربية](README.ar.md)
+[Try the interactive report](https://abdallah-mosulhy.github.io/batch-contract-replay/) · [Download the example kit](https://github.com/abdallah-mosulhy/batch-contract-replay/releases/download/v1.0.0/batch-replay-example.zip) · [Python wheel](https://github.com/abdallah-mosulhy/batch-contract-replay/releases/download/v1.0.0/batch_contract_replay-1.0.0-py3-none-any.whl) · [العربية](README.ar.md) · [More examples](https://abdallah-mosulhy.github.io/kitfold-html/examples.html)
+
+[![9 batch rows → Exclude 2 responses → 7 comparable rows](walkthrough.gif)](https://abdallah-mosulhy.github.io/batch-contract-replay/)
 
 In the [nine-row synthetic example](sample.jsonl), seven responses are comparable. A refusal and a truncated response are excluded. Four previously valid records fail the new schema. **Reading lines 5 and 6 covers all four failing rule locations.**
 
@@ -133,3 +135,8 @@ python -m unittest -q
 The build regenerates `batch_view.py` and the bundled example `index.html` from the viewer sources. Tests include CLI exits, decimal precision, local references, report escaping and 120 randomized comparisons with an independent greedy selector. Optional `node browser.cjs` uses Playwright with Chromium, Firefox and WebKit installed. Set `PYTHON` to the test interpreter if needed.
 
 [MIT license](LICENSE)
+
+## Related tools
+
+- [Trace Token Check](https://github.com/abdallah-mosulhy/trace-token-check) — Find token totals counted in both a wrapper and its child calls.
+- [Skill Eval Rescue](https://github.com/abdallah-mosulhy/skill-eval-rescue) — Catch missed skill requests and regressions hidden by averages.
